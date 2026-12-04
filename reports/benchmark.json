@@ -1,0 +1,89 @@
+{
+  "sequential": {
+    "n": 300,
+    "p50_ms": 7.942095499970492,
+    "p95_ms": 8.474811600086696,
+    "p99_ms": 9.042402359976904,
+    "mean_ms": 8.00485174999911,
+    "server_model_p50_ms": 6.379,
+    "server_model_p99_ms": 7.120139999999998
+  },
+  "concurrent": {
+    "n": 300,
+    "workers": 8,
+    "p50_ms": 146.37763949997407,
+    "p95_ms": 227.83929175004124,
+    "p99_ms": 274.3492921500217,
+    "req_per_sec": 52.07747536777615
+  },
+  "payload_size": {
+    "1": {
+      "p50_ms": 8.03011149997701,
+      "records_per_sec": 124.5312720754703
+    },
+    "10": {
+      "p50_ms": 8.232140499956131,
+      "records_per_sec": 1214.7508901303725
+    },
+    "100": {
+      "p50_ms": 10.340394499962713,
+      "records_per_sec": 9670.810915421129
+    },
+    "1000": {
+      "p50_ms": 29.89721150004243,
+      "records_per_sec": 33447.93543700826
+    }
+  },
+  "robustness": {
+    "missing_TotalCharges": {
+      "status": 200,
+      "result": {
+        "churn_probability": 0.6759,
+        "churn": true,
+        "fallback": false
+      }
+    },
+    "unseen_payment_method": {
+      "status": 200,
+      "result": {
+        "churn_probability": 0.6457,
+        "churn": true,
+        "fallback": false
+      }
+    },
+    "extreme_monthly_charges": {
+      "status": 200,
+      "result": {
+        "churn_probability": 0.7585,
+        "churn": true,
+        "fallback": false
+      }
+    },
+    "invalid_contract_value": {
+      "status": 422,
+      "result": "Input should be 'Month-to-month', 'One year' or 'Two year'"
+    },
+    "negative_tenure": {
+      "status": 422,
+      "result": "Input should be greater than or equal to 0"
+    },
+    "missing_required_field": {
+      "status": 422,
+      "result": "Field required"
+    },
+    "unknown_extra_field": {
+      "status": 422,
+      "result": "Extra inputs are not permitted"
+    },
+    "string_for_number": {
+      "status": 422,
+      "result": "Input should be a valid number, unable to parse string as a number"
+    }
+  },
+  "batch_cli": {
+    "rows": 105645,
+    "seconds": 1.424,
+    "records_per_sec": 74195.5,
+    "flagged_churn": 62490
+  }
+}

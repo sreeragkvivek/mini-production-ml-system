@@ -1,0 +1,87 @@
+{
+  "model_name": "lightgbm",
+  "model_version": "20261204-123006",
+  "threshold": 0.24999999999999994,
+  "threshold_objective": "min expected cost on validation (FN=Rs8000, FP=Rs1000)",
+  "features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "SeniorCitizen",
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "numeric": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "SeniorCitizen"
+  ],
+  "categorical": [
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "best_params": {
+    "subsample_freq": 1,
+    "subsample": 0.85,
+    "reg_lambda": 5.0,
+    "num_leaves": 7,
+    "n_estimators": 300,
+    "min_child_samples": 40,
+    "learning_rate": 0.02,
+    "colsample_bytree": 0.6
+  },
+  "test_metrics": {
+    "pr_auc": 0.6591410536685446,
+    "roc_auc": 0.8490221912216798,
+    "recall_at_p60": 0.6951871657754011,
+    "f1_macro": 0.6342521631644005,
+    "f1_churn": 0.58,
+    "precision": 0.4213075060532688,
+    "recall": 0.93048128342246,
+    "accuracy": 0.6422995031937544,
+    "threshold": 0.24999999999999994,
+    "confusion": {
+      "tn": 557,
+      "fp": 478,
+      "fn": 26,
+      "tp": 348
+    },
+    "expected_cost_rs": 686000.0,
+    "val_pr_auc": 0.6453218893028313,
+    "cv_pr_auc": 0.6761997957383097,
+    "train_time_s": 24.0
+  },
+  "dataset": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+  "versions": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0"
+  }
+}
